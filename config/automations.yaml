@@ -228,11 +228,8 @@
   - condition: time
     weekday:
     - sun
-    - mon
     - tue
-    - wed
     - thu
-    - fri
     - sat
   actions:
   - action: switch.turn_on
