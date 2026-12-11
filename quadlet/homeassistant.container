@@ -2,13 +2,15 @@
 Description=Home Assistant
 Wants=network-online.target
 After=network-online.target
+RequiresMountsFor=/mnt/truenas/Home-assistant/backups
 
 [Container]
-Image=ghcr.io/home-assistant/home-assistant:2026.12.1
+Image=ghcr.io/home-assistant/home-assistant:2026.12.2
 ContainerName=homeassistant
 Network=host
 AddCapability=NET_ADMIN NET_RAW
 Volume=/home/pietervandermerwe/repos/home-assistant/config:/config:Z
+Volume=/mnt/truenas/Home-assistant/backups:/config/backups
 Volume=/etc/localtime:/etc/localtime:ro
 Volume=/etc/timezone:/etc/timezone:ro
 Volume=/run/dbus:/run/dbus:ro

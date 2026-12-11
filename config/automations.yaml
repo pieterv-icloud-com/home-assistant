@@ -247,8 +247,7 @@
     target:
       entity_id: switch.sonoff_swv
     data: {}
-  mode: queued
-  max: 2
+  mode: single
 - id: '1791009339191'
   alias: Sun Room
   description: ''
