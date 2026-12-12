@@ -1,0 +1,17 @@
+[Unit]
+Description=Host macvlan shim for Home Assistant (lets the host reach 192.168.0.250)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=-/usr/sbin/ip link del ha-shim
+ExecStart=/usr/sbin/ip link add ha-shim link eno2 type macvlan mode bridge
+ExecStart=/usr/sbin/ip addr add 192.168.0.251/32 dev ha-shim
+ExecStart=/usr/sbin/ip link set ha-shim up
+ExecStart=/usr/sbin/ip route add 192.168.0.250/32 dev ha-shim
+ExecStop=/usr/sbin/ip link del ha-shim
+
+[Install]
+WantedBy=multi-user.target

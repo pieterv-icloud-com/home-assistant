@@ -6,8 +6,14 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 UNIT_NAME="${UNIT_NAME:-homeassistant.service}"
 QUADLET_SRC="quadlet/homeassistant.container"
 QUADLET_DST="/etc/containers/systemd/homeassistant.container"
-CONTAINER_NAME="${CONTAINER_NAME:-homeassistant}"
+NETWORK_SRC="quadlet/homeassistant.network"
+NETWORK_DST="/etc/containers/systemd/homeassistant.network"
+SHIM_SRC="host/homeassistant-macvlan-shim.service"
+SHIM_DST="/etc/systemd/system/homeassistant-macvlan-shim.service"
+SHIM_UNIT="homeassistant-macvlan-shim.service"
+HA_IP="${HA_IP:-192.168.0.250}"
 HA_PORT="${HA_PORT:-8123}"
+CONTAINER_NAME="${CONTAINER_NAME:-homeassistant}"
 WAIT_SECONDS="${WAIT_SECONDS:-60}"
 
 log() { printf '==> %s\n' "$*"; }
@@ -23,7 +29,13 @@ cd "$SCRIPT_DIR"
 log "Syncing Quadlet to '$QUADLET_DST'"
 sudo rm -f "$QUADLET_DST"
 sudo install -m 0644 "$QUADLET_SRC" "$QUADLET_DST"
+sudo rm -f "$NETWORK_DST"
+sudo install -m 0644 "$NETWORK_SRC" "$NETWORK_DST"
+sudo install -m 0644 "$SHIM_SRC" "$SHIM_DST"
 sudo systemctl daemon-reload
+
+log "Starting host macvlan shim '$SHIM_UNIT'"
+sudo systemctl enable --now "$SHIM_UNIT"
 
 log "Starting '$UNIT_NAME' (Quadlet)"
 sudo systemctl start "$UNIT_NAME"
@@ -36,7 +48,7 @@ for ((i = 0; i < WAIT_SECONDS; i++)); do
 done
 [[ "${running:-}" == "true" ]] || die "container '$CONTAINER_NAME' did not start within ${WAIT_SECONDS}s"
 
-log "Enabling Tailscale Funnel on port $HA_PORT"
-sudo tailscale funnel --bg "$HA_PORT"
+log "Enabling Tailscale Funnel to http://$HA_IP:$HA_PORT"
+sudo tailscale funnel --bg "http://$HA_IP:$HA_PORT"
 
 log "Done"

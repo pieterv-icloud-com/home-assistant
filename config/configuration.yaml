@@ -27,3 +27,7 @@ logger:
 http:
   ip_ban_enabled: true
   login_attempts_threshold: 5
+  use_x_forwarded_for: true
+  trusted_proxies:
+    # Host-side macvlan shim; Tailscale Funnel connects from here
+    - 192.168.0.251

@@ -1,0 +1,10 @@
+[Unit]
+Description=Macvlan network for Home Assistant
+Wants=network-online.target
+After=network-online.target
+
+[Network]
+Driver=macvlan
+Options=parent=eno2
+Subnet=192.168.0.0/24
+Gateway=192.168.0.1
