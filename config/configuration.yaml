@@ -23,6 +23,9 @@ logger:
   logs:
     zigpy.ota: debug
     homeassistant.components.zha: debug
+    custom_components.sonoff_bmt01: debug
+    bleak: debug
+    bleak_retry_connector: debug    
 
 http:
   ip_ban_enabled: true
