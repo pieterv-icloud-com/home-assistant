@@ -5,6 +5,11 @@
 - Use the ha-mcp MCP Server when working with Home Assistant
 - When changing the Home Assistant version, update every tracked pin: the `Image=` tag in `quadlet/homeassistant.container` and `config/.HA_VERSION`. Then run `git grep` for the old version to confirm nothing else pins it.
 
+## Documentation
+
+- When you change behaviour, deployment steps, file layout, versions, or known issues, update the affected docs in the same change. That means `README.md`, this file, and any comment or doc that now describes the old behaviour.
+- Documentation-only changes don't need tests or linting.
+
 ## Troubleshooting Integrations and Devices
 
 - Before concluding the root cause of a device or integration problem, search the upstream issue trackers with `gh`, including issues. Check the integration's source repo (for example `AlexxIT/SonoffLAN` for `config/custom_components/sonoff`), plus `home-assistant/core` for core integrations.
