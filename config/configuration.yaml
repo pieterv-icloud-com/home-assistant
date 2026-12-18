@@ -28,6 +28,7 @@ logger:
     bleak_retry_connector: debug    
 
 http:
+  server_port: 80
   ip_ban_enabled: true
   login_attempts_threshold: 5
   use_x_forwarded_for: true

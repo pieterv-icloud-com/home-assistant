@@ -12,7 +12,7 @@ SHIM_SRC="host/homeassistant-macvlan-shim.service"
 SHIM_DST="/etc/systemd/system/homeassistant-macvlan-shim.service"
 SHIM_UNIT="homeassistant-macvlan-shim.service"
 HA_IP="${HA_IP:-192.168.0.250}"
-HA_PORT="${HA_PORT:-8123}"
+HA_PORT="${HA_PORT:-80}"
 CONTAINER_NAME="${CONTAINER_NAME:-homeassistant}"
 WAIT_SECONDS="${WAIT_SECONDS:-60}"
 

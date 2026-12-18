@@ -20,6 +20,8 @@ Configuration and deployment for a Home Assistant instance that runs as a Podman
 ./down.sh   # stop the stack
 ```
 
+Home Assistant listens on port 80 at `192.168.0.250` (`http.server_port` in `config/configuration.yaml`), and `up.sh` points Tailscale Funnel at that port. Override it with `HA_PORT` if needed.
+
 `up.sh` copies the Quadlet files into `/etc/containers/systemd/`. The generator runs before `/home` is mounted at boot, so the Quadlet must be a real file there, not a symlink into the repo. After changing anything under `quadlet/`, run `up.sh` again.
 
 Useful checks:
