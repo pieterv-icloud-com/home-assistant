@@ -1,0 +1,14 @@
+--- a/config/custom_components/sonoff/core/ewelink/__init__.py
++++ b/config/custom_components/sonoff/core/ewelink/__init__.py
+@@ -357,5 +357,10 @@
+         # 2. Update local availability for all local devices (online and offline).
+         if ts >= device["localping"]:
+-            asyncio.create_task(self.send_local(device))
++            # BASIC-1GSP (276) doesn't answer getState (timeout), so use sledOnline as the keep-alive
++            if device["extra"]["uiid"] == 276:
++                params = {"sledOnline": "on"}
++                asyncio.create_task(self.send_local(device, "sledOnline", params))
++            else:
++                asyncio.create_task(self.send_local(device))
+ 
+     def update_local_child(self, parent: XDevice | dict, device: XDevice):
