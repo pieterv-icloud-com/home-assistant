@@ -4,6 +4,7 @@
 
 - Use the ha-mcp MCP Server when working with Home Assistant
 - When changing the Home Assistant version, update every tracked pin: the `Image=` tag in `quadlet/homeassistant.container` and `config/.HA_VERSION`. Then run `git grep` for the old version to confirm nothing else pins it.
+- After every Home Assistant version update, check whether the upstream pool pump fix is in `AlexxIT/SonoffLAN` [#1707](https://github.com/AlexxIT/SonoffLAN/issues/1707) (BASIC-1GSP, UIID 276, frozen power readings). Run `gh issue view 1707 --repo AlexxIT/SonoffLAN`. If the fix is in the installed sonoff version, remove the local `elif uiid == 276` block in `config/custom_components/sonoff/core/ewelink/__init__.py` (`update_local`). If it is not, keep the block, because the local sonoff changes are git-ignored and are overwritten on update.
 
 ## Documentation
 
@@ -25,7 +26,7 @@ Custom components live in `config/custom_components/` and are git-ignored, so lo
 - `ha_mcp_tools` 9.5.0: https://github.com/homeassistant-ai/ha-mcp (issues: `homeassistant-ai/ha-mcp`). No known local issues.
 - `localtuya` 5.2.3: https://github.com/rospogrigio/localtuya (issues: `rospogrigio/localtuya`). `discovery.py:67` calls `data.decode()` on non-UTF-8 UDP broadcasts, which raises `UnicodeDecodeError` during discovery. I confirmed the line in the code and saw the error in the logs, but I haven't run discovery live.
 - `pool_controller` 2.14.12: https://github.com/lweberru/pool_controller. The manifest has no `issue_tracker`, so use the repo's issues page. No known local issues.
-- `sonoff` 3.13.3 (AlexxIT/SonoffLAN): the BASIC-1GSP pool pump (`switch.basic_1gsp_sonoff_1002c2ac75_1`) is a Matter-over-Wi-Fi device. Upstream says its power data is not real-time over the local protocol (SonoffLAN #1889, #1825, #1707, #1820). These issues don't explain the Unavailable state.
+- `sonoff` 3.13.3 (AlexxIT/SonoffLAN): the BASIC-1GSP pool pump (`switch.basic_1gsp_sonoff_1002c2ac75_1`) is a Matter-over-Wi-Fi device. Its readings reach HA over mDNS (`_ewelink._tcp`, `core/ewelink/local.py`) and freeze unless `sledOnline` is `on`. Upstream fix/discussion: SonoffLAN [#1707](https://github.com/AlexxIT/SonoffLAN/issues/1707). Local workaround: `elif uiid == 276` in `core/ewelink/__init__.py` (`update_local`) sets `sledOnline` to `on`. Related but not the fix: #1889, #1825, #1820.
 - `sonoff_bmt01` 1.1.0 (`Datortarp5/sonoff-bmt01`): BLE thermometer, config entry for `BA:BF:78:04:27:D0`. It fails when BlueZ stops seeing the device ("not in range"). Check the eWeLink phone app and distance before changing code.
 - `tuya_local` 2026.11.2: https://github.com/make-all/tuya-local (issues: `make-all/tuya-local`). Logs error 901 at intervals. I haven't traced the cause.
 - `tuya_smart_ir_ac` 2026.9.0: https://github.com/EnzoD86/tuya-smart-ir-ac (issues: `EnzoD86/tuya-smart-ir-ac`). No known local issues.
