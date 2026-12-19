@@ -9,7 +9,7 @@
 		},
 		"ha-mcp": {
 			"type": "http",
-			"url": "http://localhost:9584/private_xxi8jJBy3IHwqnWLKVX6wQ",
+			"url": "http://192.168.0.250:9584/private_xxi8jJBy3IHwqnWLKVX6wQ",
 			"tools": [
 				"*"
 			]
